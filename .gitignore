@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual environment
+venv/
+# env/
+# ENV/
+
+# VSCode
+.vscode/
+
+# PyCharm
+.idea/
+
+# Docker
+*.log
+*.pid
+# *.env
+
+# Uploads
+uploads/
+
+# Byte-compiled / cache
+*.sqlite3
+*.db
+
+# MacOS
+.DS_Store
+
+# Linux
+*.swp
