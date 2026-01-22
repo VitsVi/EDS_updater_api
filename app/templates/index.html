@@ -1,0 +1,68 @@
+<!-- app/templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EDS Updater</title>
+</head>
+<body>
+    <h1>EDS Updater</h1>
+
+    <!-- Форма для загрузки файла -->
+    <form id="uploadForm">
+        <input type="file" name="file" id="fileInput" required>
+        <button type="submit">Загрузить файл</button>
+    </form>
+
+    <br>
+
+    <!-- Кнопка для запуска скрипта -->
+    <button id="runScriptBtn">Запустить скрипт</button>
+
+    <pre id="output"></pre>
+
+<script>
+    const SECRET_TOKEN = "{{ secret_token }}";
+    const output = document.getElementById("output");
+
+    // Загрузка файла
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fileInput = document.getElementById("fileInput");
+        const formData = new FormData();
+        formData.append("file", fileInput.files[0]);
+
+        try {
+            const resp = await fetch("/api/upload", {
+                method: "POST",
+                body: formData,
+                headers: {
+                    "Authorization": `Bearer ${SECRET_TOKEN}`
+                }
+            });
+            const data = await resp.json();
+            output.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+            output.textContent = "Ошибка загрузки файла: " + err;
+        }
+    });
+
+    // Запуск скрипта
+    document.getElementById("runScriptBtn").addEventListener("click", async () => {
+        try {
+            const resp = await fetch("/api/run-script", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${SECRET_TOKEN}`
+                }
+            });
+            const data = await resp.json();
+            output.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+            output.textContent = "Ошибка запуска скрипта: " + err;
+        }
+    });
+</script>
+
+</body>
+</html>
